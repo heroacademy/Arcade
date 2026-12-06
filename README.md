@@ -1,6 +1,6 @@
 # Hero Academy Arcade
 
-A buildless static arcade with 15 original browser games and 8 imported MIT-licensed retro games, a searchable catalogue, category filters, local favourites, random selection, sandboxed player, full-screen control and visible per-game licence and source credits. No runtime game backend, paid API, external media or required account.
+A buildless static arcade with 15 original browser games and 8 imported MIT-licensed retro games and Neon Bay, a desktop WebGL driving game, a searchable catalogue, category filters, local favourites, random selection, sandboxed player, full-screen control and visible per-game licence and source credits. No runtime game backend, paid API, external media or required account.
 
 Run `npm test` with Node 22. Run `npm run serve` to preview `dist/` locally. Original starter code uses MIT (brand identity excluded); see ADMISSION.md for the mandatory third-party review policy.
 

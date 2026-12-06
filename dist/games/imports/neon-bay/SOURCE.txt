@@ -1,0 +1,53 @@
+NEON BAY — original source record
+Upstream: https://github.com/L1vsun/NEONBAY/tree/baac38fecd1698c67dcf75ccffb1a82592798e9c
+All runtime JavaScript below is unchanged from the pinned commit and is provided locally alongside this file. Original HTML is index.original.txt; deployed index.html adds a restricted CSP, low-GPU starting preset and attribution. No screenshots or other media are imported.
+{
+  "index.html": {
+    "sha": "224956a259760a8ee1396bbe7798d4b8f3e7bcb9",
+    "length": 6628
+  },
+  "src/core.js": {
+    "sha": "09e5514abff1bf44b8f968a8fa9b917e8433762e",
+    "length": 13140
+  },
+  "src/world.js": {
+    "sha": "b0ed2020071de98bddd179d66b07ef04838b556e",
+    "length": 57474
+  },
+  "src/worldmesh.js": {
+    "sha": "6ebe6e53539d4249433aac9e6f80615b13ef9a7e",
+    "length": 46064
+  },
+  "src/vehicle.js": {
+    "sha": "2a703142bb2b2960b2fb48b524d977b0d760750a",
+    "length": 32135
+  },
+  "src/traffic.js": {
+    "sha": "67fba6120315266926dea690b6018b9fb36bde7d",
+    "length": 17760
+  },
+  "src/police.js": {
+    "sha": "682a283071c1ff524a8f57851bfd10b8ce77bc55",
+    "length": 9353
+  },
+  "src/hud.js": {
+    "sha": "b508f023875348a3c9796ff16b843c395692756c",
+    "length": 12115
+  },
+  "src/game.js": {
+    "sha": "ba6a43fd97d94215f6d141c8913ca001e209f116",
+    "length": 33253
+  },
+  "LICENSE": {
+    "sha": "d962b0de8a4b6bdd0c04a3ea02a15918e081586c",
+    "length": 1077
+  },
+  "vendor/LICENSE-three.txt": {
+    "sha": "8751e307052c0ce73a194b30b571a9d6e1f5c464",
+    "length": 1299
+  },
+  "vendor/three.bundle.js": {
+    "sha": "cf17e8487b5c91b0a03bb354f8f5192b4ddd7414",
+    "length": 725943
+  }
+}

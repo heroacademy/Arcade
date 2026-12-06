@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>NEON BAY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;overscroll-behavior:none}
+#c{display:block;width:100vw;height:100vh}
+#ui{position:fixed;inset:0;pointer-events:none}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 40%,rgba(40,10,40,.35),rgba(0,0,0,.8));color:#fff;font:14px/1.9 ui-monospace,Menlo,monospace;text-align:center}
+#start h1{margin:0 0 6px;font:900 86px/1 "Arial Black",Arial,sans-serif;letter-spacing:-.02em;font-style:italic;
+  background:linear-gradient(180deg,#ffe56b 0%,#ff7a3d 45%,#ff2d95 75%,#8a3dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 24px rgba(255,45,149,.55))}
+#start .go{margin:18px 0 14px;padding:10px 26px;border:2px solid #fff;font:900 16px "Arial Black",Arial,sans-serif;letter-spacing:.14em}
+#start i{font-style:normal;color:#b9b4c8;font-size:12.5px}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#07050c;color:#fff;font:700 14px ui-monospace,Menlo,monospace;letter-spacing:.3em;z-index:9}
+#toast{position:fixed;left:50%;top:14%;transform:translateX(-50%);color:#fff;font:600 14px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-shadow:0 1px 3px #000;pointer-events:none;opacity:0}
+#fps{position:fixed;left:10px;top:8px;color:rgba(255,255,255,.75);font:11px ui-monospace,Menlo,monospace;text-shadow:0 1px 2px #000;pointer-events:none}
+</style></head>
+<body>
+<canvas id="c"></canvas><div id="ui"></div><div id="toast"></div><div id="fps"></div>
+<div id="loading">BUILDING THE CITY…</div>
+<div id="start" style="display:none"><h1>NEON BAY</h1><div>an open-world city in a browser tab</div>
+<div class="go">CLICK OR PRESS ENTER</div>
+W/↑ gas · S/↓ brake (hold at a stop to reverse) · A D / ← → steer · SPACE handbrake · SHIFT nitro<br>
+F take the nearest car · TAB change car · C camera · R reset / flip back · 1 traction control · 2 ABS<br>
+<i>H horn · M map zoom · T time of day · G graphics (high / balanced / battery) · P or ESC pause</i></div>
+<script src="vendor/three.bundle.js"></script>
+<script src="src/core.js"></script>
+<script src="src/world.js"></script>
+<script src="src/worldmesh.js"></script>
+<script src="src/vehicle.js"></script>
+<script src="src/traffic.js"></script>
+<script src="src/police.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/game.js"></script>
+<script>
+// index.html#view=x,y,z,lx,ly,lz[,tod] renders a fixed camera (screenshots)
+const c = document.getElementById("c"), hash = location.hash.slice(1);
+const view = hash.startsWith("view=") ? hash.slice(5).split(",").map(Number) : null;
+const store = { get(k, d) { try { const v = localStorage.getItem("nb2." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("nb2." + k, JSON.stringify(v)); } catch (e) {} } };
+const DPR = window.devicePixelRatio || 1, VCLK = window.__vready === true;
+const PRESETS = { high: { shadow: 4096, cap: Math.min(DPR, 2) }, balanced: { shadow: 2048, cap: Math.min(DPR, 1.5) }, battery: { shadow: 0, cap: 1 } }, ORDER = ["high", "balanced", "battery"];
+let preset = store.get("preset", DPR > 1 ? "balanced" : "high"); if (!PRESETS[preset]) preset = "balanced";
+let scale = PRESETS[preset].cap;
+// index.html?seed=123 builds a different city (any whole number); no seed = the default city
+const seed = parseInt(new URLSearchParams(location.search).get("seed"), 10) || undefined;
+const g = NB.create(c, { w: innerWidth, h: innerHeight, cssSize: false, dpr: scale, shadow: PRESETS[preset].shadow, tod: view && view.length > 6 ? view[6] : 0.74, seed });
+window.game = g;
+const hud = g.ui(document.getElementById("ui"));
+document.getElementById("loading").remove();
+const start = document.getElementById("start"), toast = document.getElementById("toast"), fpsEl = document.getElementById("fps");
+let toastT = 0; const say = (s) => { toast.textContent = s; toastT = 1.6; };
+function applyPreset(p) { preset = p; store.set("preset", p); scale = PRESETS[p].cap; g.setShadows(PRESETS[p].shadow); g.setPixelRatio(scale); say("graphics: " + p); }
+// flow: title -> showroom (car select) -> drive; Tab returns to the showroom
+let paused = true;
+const setMenu = (on) => { g.menu = on; hud.showSelect(on); if (on) hud.renderSelect(g.player.spec, g.colorIndex); };
+g.onSelect = () => hud.renderSelect(g.player.spec, g.colorIndex);
+const setPaused = (v) => { paused = v; g.paused = v; start.style.display = v ? "flex" : "none"; };
+if (view) { start.remove(); paused = false; g.freezeTime = true; g.camOverride = { pos: new THREE.Vector3(view[0], view[1], view[2]), look: new THREE.Vector3(view[3], view[4], view[5]), fov: 55 }; g.hudOn = false; }
+else {
+  start.style.display = "flex"; g.bindInput();
+  start.addEventListener("click", () => { setPaused(false); setMenu(true); });
+  addEventListener("keydown", (e) => {
+    if (e.repeat) return;
+    if (e.code === "Enter") { if (paused) { setPaused(false); setMenu(true); } else if (g.menu) setMenu(false); }
+    else if (e.code === "Tab" && !paused) setMenu(!g.menu);
+    else if ((e.code === "Escape" || e.code === "KeyP") && !g.menu) setPaused(!paused);
+    if (e.code === "KeyG") applyPreset(ORDER[(ORDER.indexOf(preset) + 1) % ORDER.length]);
+  });
+}
+addEventListener("resize", () => g.resize(innerWidth, innerHeight));
+let last = performance.now(), fpsN = 0, fpsT = 0, fps = 60, skip = false, lowFor = 0, highFor = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (paused && (skip = !skip)) return;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  g.update(paused ? 0.0001 : dt); g.render();
+  fpsN++; fpsT += dt;
+  if (fpsT > 0.5) { fps = Math.round(fpsN / fpsT); fpsN = 0; fpsT = 0;
+    if (!paused && !view && !VCLK) { lowFor = fps < 48 ? lowFor + 1 : 0; highFor = fps > 58 ? highFor + 1 : 0;
+      if (lowFor >= 3 && scale > 0.6) { scale = Math.max(0.6, +(scale * 0.85).toFixed(2)); g.setPixelRatio(scale); lowFor = 0; }
+      if (highFor >= 8 && scale < PRESETS[preset].cap) { scale = Math.min(PRESETS[preset].cap, +(scale * 1.1).toFixed(2)); g.setPixelRatio(scale); highFor = 0; } } }
+  toastT = Math.max(0, toastT - dt); toast.style.opacity = Math.min(1, toastT * 2);
+  fpsEl.textContent = `${fps} fps · ${preset} · ${Math.round(scale * 100)}% res`;
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

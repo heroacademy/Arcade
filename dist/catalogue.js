@@ -498,5 +498,30 @@ window.ARCADE_CATALOGUE = [
     "reviewEvidence": "Selected game purpose, controls, markup and dependency/storage scan reviewed; browser smoke gate required before deployment. Not an exhaustive security or accessibility audit.",
     "modifications": "Added restrictive CSP, session-only storage shim, responsive canvas CSS and visible attribution; removed redundant home/back controls where recognised; catalogue uses descriptive names.",
     "sourceArchive": "games/imports/90s/flappy.source.txt"
+  },
+  {
+    "id": "neon-bay",
+    "title": "Neon Bay",
+    "category": "Driving",
+    "icon": "🚘",
+    "description": "Explore a 3D coastal city with seven cars, bridges, traffic, realistic driving physics and police pursuit. Desktop keyboard and WebGL required.",
+    "instructions": "Click the title screen, choose a car and drive with WASD or arrow keys. Space handbrake, R reset, G graphics. Contains fictional reckless driving and police pursuit; no on-foot combat.",
+    "controls": "Desktop keyboard / WebGL",
+    "entry": "games/imports/neon-bay/index.html",
+    "license": "MIT",
+    "licenseFile": "licenses/neon-bay/MIT.txt",
+    "source": "https://github.com/L1vsun/NEONBAY/tree/baac38fecd1698c67dcf75ccffb1a82592798e9c",
+    "credit": "Neon Bay contributors; Three.js authors.",
+    "assets": "Procedural 3D geometry, code-generated materials, system fonts and vendored MIT Three.js r180. No external game media copied.",
+    "permission": "MIT permits redistribution and modification. Both copyright notices and full licence texts are retained locally. Original code and exact upstream revision are available.",
+    "static": true,
+    "status": "approved",
+    "origin": "third-party",
+    "version": "baac38f",
+    "upstreamRevision": "baac38fecd1698c67dcf75ccffb1a82592798e9c",
+    "assetEvidence": "Pinned HTML and eight local JS modules inspected for external URLs and network APIs; dependency notice confirms MIT Three.js. Vendor blob identical to upstream. No screenshots or other media imported.",
+    "reviewEvidence": "Driving-only game, content notice for police pursuit and reckless driving; no on-foot weapons. Browser smoke gate must pass before release; not a comprehensive age-rating or security audit.",
+    "modifications": "Restricted CSP, battery graphics starting preset and visible attribution; original HTML retained. Runtime JS unchanged.",
+    "sourceArchive": "games/imports/neon-bay/SOURCE.txt"
   }
 ];

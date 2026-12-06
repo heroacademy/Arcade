@@ -1,6 +1,6 @@
 # Hero Academy Arcade
 
-A buildless static arcade with 15 original browser games and 8 imported MIT-licensed retro games and Neon Bay, a desktop WebGL driving game, a searchable catalogue, category filters, local favourites, random selection, sandboxed player, full-screen control and visible per-game licence and source credits. No runtime game backend, paid API, external media or required account.
+A buildless static arcade with 20 original browser games and 8 imported MIT-licensed retro games and Neon Bay, a desktop WebGL driving game, a searchable catalogue, category filters, local favourites, random selection, sandboxed player, full-screen control and visible per-game licence and source credits. No runtime game backend, paid API, external media or required account.
 
 Run `npm test` with Node 22. Run `npm run serve` to preview `dist/` locally. Original starter code uses MIT (brand identity excluded); see ADMISSION.md for the mandatory third-party review policy.
 
@@ -12,4 +12,6 @@ Custom domain: `arcade.heroacademy.app`. Set this in GitHub Pages settings (not 
 The central Hero Academy account and points system is not connected yet. Never pass account tokens into imported game frames. Advanced third-party ports remain unpublished until reviewed. Physical-device accessibility and browser rendering tests remain outstanding. Automated validation checks structure, not actual legal provenance.
 
 ## Installable arcade
-Manifest and service worker enable home-screen installation on supported Android/iOS browsers. Original first-party games can be cached individually or together; third-party games remain in opaque-origin sandboxed frames and are online-only. First-party original game frames use same-origin sandbox permissions to enable service-worker caching; never grant this to imported games. Cached storage cache storage may be evicted. Desktop-only games still require appropriate input and GPU. Deep links use `?game=ID`. The official downloads directory is link-only; it never hosts installers or ROMs. No native store apps or separate individual PWA manifests yet.
+Manifest and service worker enable home-screen installation on supported Android/iOS browsers. Original first-party games can be cached individually or together; third-party games remain in opaque-origin sandboxed frames and are online-only. First-party original game frames use same-origin sandbox permissions to enable service-worker caching; never grant this to imported games. Cache storage may be evicted. Desktop-only games still require appropriate input and GPU. Deep links use `?game=ID`. The official downloads directory is link-only; it never hosts installers or ROMs. No native store apps or separate individual PWA manifests yet.
+
+New original strategy/simulation games: Kingdom Builder, City Planner, Frontier Kingdoms, Runway Approach and Robot Street Rumble. These are small original browser games, not ports of the named commercial titles.

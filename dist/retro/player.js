@@ -1,0 +1,17 @@
+'use strict';
+const retroStorage=(()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v))};})();
+(()=>{const $=id=>document.getElementById(id),file=$('file'),canvas=$('canvas'),status=$('status'),error=$('error');let g=null,rom=null,paused=false,readerCb=null,press=null,release=null;const active=new Map();
+const keys={ArrowLeft:'LEFT',ArrowRight:'RIGHT',ArrowUp:'UP',ArrowDown:'DOWN',KeyG:'A',KeyB:'B',KeyH:'START',KeyN:'SELECT'};
+function set(k,source,on){if(!active.has(k))active.set(k,new Set());const a=active.get(k),before=a.size;if(on)a.add(source);else a.delete(source);if(!before&&a.size)press?.(k);if(before&&!a.size)release?.(k);for(const b of document.querySelectorAll('[data-key="'+k+'"]'))b.classList.toggle('pressed',!!a.size);}
+function releaseAll(){for(const [k,a] of active){if(a.size)release?.(k);a.clear();}document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'));}
+class Pad{init(c,onPress,onRelease){press=onPress;release=onRelease;}}
+const reader={setCallback(fn){readerCb=fn;}};
+for(const b of document.querySelectorAll('[data-key]')){const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(k,'p'+e.pointerId,true);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>set(k,'p'+e.pointerId,false));}
+window.addEventListener('keydown',e=>{if(keys[e.code]&&!e.repeat&&e.target.tagName!=='INPUT'){e.preventDefault();set(keys[e.code],'key',true);}});window.addEventListener('keyup',e=>{if(keys[e.code])set(keys[e.code],'key',false);});window.addEventListener('blur',releaseAll);
+const mapping={UP:12,DOWN:13,LEFT:14,RIGHT:15,A:0,B:1,SELECT:8,START:9};function poll(){const p=navigator.getGamepads?.()?.find(x=>x&&x.mapping==='standard');for(const k of Object.keys(mapping)){let on=!!p?.buttons[mapping[k]]?.pressed;if(p&&k==='UP')on||=p.axes[1]<-.5;if(p&&k==='DOWN')on||=p.axes[1]>.5;if(p&&k==='LEFT')on||=p.axes[0]<-.5;if(p&&k==='RIGHT')on||=p.axes[0]>.5;set(k,'gamepad',on);}requestAnimationFrame(poll);}requestAnimationFrame(poll);
+function fail(s){error.classList.remove('hide');error.textContent=s;status.textContent='Cannot load cartridge';}
+function start(){releaseAll();if(g){g.cpu.stop();g.cpu.isPaused=false;g.cpu.isHalted=false;}else g=new GameboyJS.Gameboy(canvas,{zoom:2,pad:{class:Pad},romReaders:[reader]});paused=false;$('pause').textContent='Pause';error.classList.add('hide');readerCb(rom);$('pause').disabled=false;$('reset').disabled=false;}
+file.addEventListener('change',async()=>{const f=file.files[0];if(!f)return;if(f.size<32768||f.size>8388608||f.size%16384){fail('Choose a complete original Game Boy ROM file (32 KiB–8 MiB).');return;}try{const b=new Uint8Array(await f.arrayBuffer());if(b[0x143]===0xc0){fail('Game Boy Color-exclusive games are not supported.');return;}let sum=0;for(let i=0x134;i<=0x14c;i++)sum=(sum-b[i]-1)&255;if(sum!==b[0x14d]){fail('The cartridge header checksum is invalid.');return;}rom=b;start();}catch(e){fail(e.message||String(e));}});
+$('pause').onclick=()=>{if(!g)return;paused=!paused;releaseAll();if(paused)g.cpu.stop();g.pause(paused);$('pause').textContent=paused?'Resume':'Pause';};
+$('reset').onclick=()=>{if(rom)try{start();}catch(e){fail(e.message||String(e));}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&g&&!paused){g.cpu.stop();g.pause(true);paused=true;$('pause').textContent='Resume';releaseAll();}});
+})();

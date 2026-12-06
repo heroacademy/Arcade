@@ -15,3 +15,6 @@ The central Hero Academy account and points system is not connected yet. Never p
 Manifest and service worker enable home-screen installation on supported Android/iOS browsers. Original first-party games can be cached individually or together; third-party games remain in opaque-origin sandboxed frames and are online-only. First-party original game frames use same-origin sandbox permissions to enable service-worker caching; never grant this to imported games. Cache storage may be evicted. Desktop-only games still require appropriate input and GPU. Deep links use `?game=ID`. The official downloads directory is link-only; it never hosts installers or ROMs. No native store apps or separate individual PWA manifests yet.
 
 New original strategy/simulation games: Kingdom Builder, City Planner, Frontier Kingdoms, Runway Approach and Robot Street Rumble. These are small original browser games, not ports of the named commercial titles.
+
+## Experimental local-ROM handheld
+`retro.html` provides a sandboxed Gameboy.js player with touch, keyboard and standard gamepad controls for original monochrome Game Boy ROMs. MIT upstream notice and exact original bundle are retained. No commercial ROMs or BIOS are bundled; files stay local. Session RAM only. Other consoles and physical-device tests remain outstanding.

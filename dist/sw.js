@@ -1,6 +1,6 @@
 'use strict';
-const SHELL='hero-arcade-shell-v3',PREFIX='hero-arcade-game-v1-',BASE=self.registration.scope;
-const FILES=['./','index.html','style.css','catalogue.js','app.js','pwa.js','manifest.webmanifest','icons/192.png','icons/512.png','icons/180.png','policy.html','downloads.html'];
+const SHELL='hero-arcade-shell-v4',PREFIX='hero-arcade-game-v1-',BASE=self.registration.scope;
+const FILES=['./','index.html','style.css','catalogue.js','app.js','pwa.js','manifest.webmanifest','icons/192.png','icons/512.png','icons/180.png','policy.html','downloads.html','retro.html'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(x=>new URL(x,BASE).href))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('hero-arcade-shell-')&&k!==SHELL)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||!r.url.startsWith(BASE)||u.origin!==new URL(BASE).origin)return;

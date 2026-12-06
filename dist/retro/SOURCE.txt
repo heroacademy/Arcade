@@ -1,0 +1,6 @@
+Gameboy.js by Julien Chichignoud (MIT)
+Upstream project https://github.com/juchi/gameboy.js
+Distributed upstream demo bundle: https://github.com/juchi/gameboy.js/blob/gh-pages/js/gameboy.js
+Exact upstream Git blob SHA: 7a17cf780cfdbb763fa1b8c6f1d00b1ddaa90058
+Licence verified at source commit 542a1ac3677f593a98cef6719c06b491633543e9.
+Original unmodified bundle retained in gameboy.original.txt. Adapted bundle replaces localStorage with session RAM, renders cartridge names/errors as text, caps frame instruction budget, and uses a new local-only UI with touch and keyboard controls. Network access prohibited by CSP. No ROMs, BIOS or external media included.

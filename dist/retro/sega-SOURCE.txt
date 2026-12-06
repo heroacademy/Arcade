@@ -1,0 +1,6 @@
+mdcore by mdcore contributors, MIT.
+Pinned upstream source: https://github.com/andrewnakas/mdcore/tree/3db92517338179ea7797af1559255ccecaffb237
+C source: https://github.com/andrewnakas/mdcore/tree/3db92517338179ea7797af1559255ccecaffb237/src
+Build instructions: https://github.com/andrewnakas/mdcore/blob/3db92517338179ea7797af1559255ccecaffb237/build.sh
+Original JS blob 7618bd737275a2d7e8b35dd9bf268fd7a5e0064d (sega-original.txt); exact binary blob b7439a02be8e491acd2ada339b3fa53a41b0cf3e (base64 in sega-wasm.js, decoded without change).
+Modified browser adapter uses embedded wasm bytes instead of a network request, classic script syntax for an opaque-origin sandbox, disabled audio, protected gamepad detection, and new local-only touch UI. No game ROMs, firmware, commercial media or external library requests.

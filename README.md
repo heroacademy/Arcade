@@ -18,3 +18,5 @@ New original strategy/simulation games: Kingdom Builder, City Planner, Frontier 
 
 ## Experimental local-ROM handheld
 `retro.html` provides a sandboxed Gameboy.js player with touch, keyboard and standard gamepad controls for original monochrome Game Boy ROMs. MIT upstream notice and exact original bundle are retained. No commercial ROMs or BIOS are bundled; files stay local. Session RAM only. Other consoles and physical-device tests remain outstanding.
+
+The experimental Mega Drive / Genesis player uses the MIT mdcore WASM build pinned at 3db92517338179ea7797af1559255ccecaffb237. The original bytes are embedded to avoid network access within the opaque-origin sandbox. Local ROM selection, touch/keyboard controls and session-only save states; audio and real-device compatibility remain outstanding.

@@ -1,0 +1,10 @@
+'use strict';
+(async()=>{const $=id=>document.getElementById(id),say=s=>$('status').textContent=s;let md,save=null,active=new Map();
+try{md=await MDCore.create($('canvas'));$('file').disabled=false;say('Choose a local ROM to begin.');}catch(e){say('WebAssembly emulator unavailable: '+e.message);return;}
+function sync(){let mask=0;for(const [id,bit] of active)mask|=bit;md.setTouchButtons(mask);document.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('pressed',!!(mask&Buttons[b.dataset.key])));}
+function clear(){active.clear();md.held=[0,0];sync();}
+for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);active.set(e.pointerId,Buttons[b.dataset.key]);sync();});for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,e=>{active.delete(e.pointerId);sync();});}
+window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(md.running){md.stop();$('pause').textContent='Resume';say('Paused');}}});
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;if(f.size<512||f.size>8388608){say('Choose a valid cartridge file (512 bytes–8 MiB).');return;}try{md.stop();clear();save=null;$('restore').disabled=true;for(const k of ['pause','reset','save'])$(k).disabled=true;md.load(new Uint8Array(await f.arrayBuffer()));md.start();$('pause').textContent='Pause';for(const k of ['pause','reset','save'])$(k).disabled=false;say('Running: '+f.name);}catch(e){say('Could not load ROM: '+e.message);}};
+$('pause').onclick=()=>{clear();if(md.running){md.stop();$('pause').textContent='Resume';say('Paused');}else{md.start();$('pause').textContent='Pause';say('Running');}};$('reset').onclick=()=>{md.reset();say('Reset');};$('save').onclick=()=>{save=md.saveState();$('restore').disabled=false;say('Session state saved');};$('restore').onclick=()=>say(save&&md.loadState(save)?'State restored':'No compatible state');
+})();

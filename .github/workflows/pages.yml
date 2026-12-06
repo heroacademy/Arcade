@@ -28,6 +28,7 @@ jobs:
       - run: node scripts/import-browser.mjs
       - run: node scripts/pwa-browser.mjs
       - run: node scripts/retro-browser.mjs
+      - run: node scripts/sega-browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

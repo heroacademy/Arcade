@@ -11,10 +11,10 @@ function assets(g){return [...new Set([g.entry.split('?')[0],g.licenseFile,...(g
 async function ready(){if(!('serviceWorker'in navigator)||!('caches'in window))throw Error('Offline storage is not available in this browser.');await navigator.serviceWorker.register(new URL('sw.js',base));return navigator.serviceWorker.ready;}
 const registration=ready().catch(e=>{say(e.message);return null;});
 async function store(g){const reg=await registration;if(!reg)throw Error('Offline storage is unavailable.');const c=await caches.open('hero-arcade-game-v1-'+g.id);try{await c.addAll(assets(g).map(x=>new URL(x,base).href));}catch(e){await caches.delete('hero-arcade-game-v1-'+g.id);throw e;}}
-async function count(){if(!('caches'in window))return;const keys=await caches.keys();const n=window.ARCADE_CATALOGUE.filter(g=>keys.includes('hero-arcade-game-v1-'+g.id)).length;return n;}
+async function count(){if(!('caches'in window))return;const keys=await caches.keys();const n=window.ARCADE_CATALOGUE.filter(g=>g.origin==='original'&&keys.includes('hero-arcade-game-v1-'+g.id)).length;return n;}
 async function work(fn){if(busy)return;busy=true;try{await fn();}catch(e){say('Offline save failed: '+e.message);}finally{busy=false;}}
-$('saveAll').onclick=()=>work(async()=>{let n=0;for(const g of window.ARCADE_CATALOGUE){say('Saving '+(n+1)+' of '+window.ARCADE_CATALOGUE.length+': '+g.title);await store(g);n++;}say(n+' games saved on this device. Test offline before travelling.');});
-$('saveGame').onclick=()=>work(async()=>{const g=window.arcadeCurrent;if(!g)return;await store(g);say(g.title+' saved for offline play.');$('saveGame').textContent='Saved offline';});
+$('saveAll').onclick=()=>work(async()=>{let n=0;const eligible=window.ARCADE_CATALOGUE.filter(g=>g.origin==='original');for(const g of eligible){say('Saving '+(n+1)+' of '+eligible.length+': '+g.title);await store(g);n++;}say(n+' games saved on this device. Test offline before travelling.');});
+$('saveGame').onclick=()=>work(async()=>{const g=window.arcadeCurrent;if(!g||g.origin!=='original')return;await store(g);say(g.title+' saved for offline play.');$('saveGame').textContent='Saved offline';});
 $('clearOffline').onclick=()=>work(async()=>{for(const k of await caches.keys())if(k.startsWith('hero-arcade-game-v1-'))await caches.delete(k);say('Offline games removed. Your favourites are unchanged.');});
 $('copyGame').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copyGame').textContent='Copied';}catch{say('Game link: '+location.href);}};
 $('player').addEventListener('close',()=>{$('saveGame').textContent='Save offline';$('copyGame').textContent='Copy game link';});

@@ -1,0 +1,3 @@
+# Central account status
+
+Arcade is a guest-play service. Its account link points to the existing Hero Academy hub; it does not sign in to Arcade or synchronise XP. The shared ChoreQuest SDK and production contract must be followed for a later connection. First register a disabled Arcade game and exact origin https://arcade.heroacademy.app in the central service. Implement only the approved launch exchange, minimal scoped adapter, consent/grant checks, child isolation, expiry and revocation tests. No arbitrary XP or ROM metadata uploads. Enable only after production verification. Never reuse another game's ID or change the existing reward ledger.

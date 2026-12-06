@@ -1,0 +1,22 @@
+{
+  "id": "../../?app=retro-retro-racer",
+  "name": "Retro Racer · Hero Academy",
+  "short_name": "Retro Racer",
+  "start_url": "./",
+  "scope": "../../",
+  "display": "standalone",
+  "theme_color": "#14353b",
+  "background_color": "#f4eddd",
+  "icons": [
+    {
+      "src": "../../icons/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

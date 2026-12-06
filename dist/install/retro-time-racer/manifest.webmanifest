@@ -1,0 +1,22 @@
+{
+  "id": "../../?app=retro-time-racer",
+  "name": "Time Racer · Hero Academy",
+  "short_name": "Time Racer",
+  "start_url": "./",
+  "scope": "../../",
+  "display": "standalone",
+  "theme_color": "#14353b",
+  "background_color": "#f4eddd",
+  "icons": [
+    {
+      "src": "../../icons/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

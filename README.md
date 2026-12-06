@@ -10,3 +10,6 @@ GitHub Pages is the intended production host. In Settings > Pages select GitHub 
 Custom domain: `arcade.heroacademy.app`. Set this in GitHub Pages settings (not just a CNAME file). Verify the organisation owns the domain in GitHub; then change the existing Cloudflare DNS record to a DNS-only CNAME pointing to `heroacademy.github.io`. Verify the GitHub Pages deployment and HTTPS before removing the previous Cloudflare Pages deployment. Do not switch DNS before claiming the domain at GitHub.
 
 The central Hero Academy account and points system is not connected yet. Never pass account tokens into imported game frames. Advanced third-party ports remain unpublished until reviewed. Physical-device accessibility and browser rendering tests remain outstanding. Automated validation checks structure, not actual legal provenance.
+
+## Installable arcade
+Manifest and service worker enable home-screen installation on supported Android/iOS browsers. Games can be cached individually or together; cache storage may be evicted. Desktop-only games still require appropriate input and GPU. Deep links use `?game=ID`. The official downloads directory is link-only; it never hosts installers or ROMs. No native store apps or separate individual PWA manifests yet.

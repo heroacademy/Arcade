@@ -20,10 +20,13 @@ jobs:
           node-version: 22
       - name: Validate game catalogue and games
         run: npm test
+      - run: node scripts/pwa-check.mjs
+      - run: node --check dist/pwa.js && node --check dist/sw.js
       - name: Install browser test dependency
         run: npm install --no-save --package-lock=false playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node scripts/import-browser.mjs
+      - run: node scripts/pwa-browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,82 @@
+[
+  {
+    "title": "OpenTTD",
+    "category": "Transport simulation",
+    "provider": "OpenTTD project",
+    "license": "Open-source GPL-2.0 code; separate base-set licences",
+    "url": "https://www.openttd.org/downloads/openttd-releases/latest",
+    "platform": "Windows, macOS, Linux",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "0 A.D.",
+    "category": "Historical strategy",
+    "provider": "Wildfire Games",
+    "license": "Open-source game; GPL code and openly licensed art",
+    "url": "https://play0ad.com/download/",
+    "platform": "Windows, macOS, Linux",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "FlightGear",
+    "category": "Flight simulator",
+    "provider": "FlightGear project",
+    "license": "Open-source flight simulator; component and scenery licences apply",
+    "url": "https://www.flightgear.org/download/",
+    "platform": "Windows, macOS, Linux",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "SuperTuxKart",
+    "category": "Kart racing",
+    "provider": "SuperTuxKart project",
+    "license": "Open-source game; separate artwork licences",
+    "url": "https://supertuxkart.net/Download.html",
+    "platform": "Desktop and supported Android versions",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "The Battle for Wesnoth",
+    "category": "Turn-based strategy",
+    "provider": "Wesnoth project",
+    "license": "Open-source game; separate asset terms",
+    "url": "https://wiki.wesnoth.org/Download",
+    "platform": "Windows, macOS, Linux",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "Beneath a Steel Sky",
+    "category": "Classic adventure",
+    "provider": "ScummVM authorised freeware collection",
+    "license": "Freeware under its own terms; not relicensed by Hero Academy",
+    "url": "https://www.scummvm.org/games/",
+    "platform": "Requires ScummVM",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "Flight of the Amazon Queen",
+    "category": "Classic adventure",
+    "provider": "ScummVM authorised freeware collection",
+    "license": "Freeware under its own terms; not relicensed by Hero Academy",
+    "url": "https://www.scummvm.org/games/",
+    "platform": "Requires ScummVM",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  },
+  {
+    "title": "Lure of the Temptress",
+    "category": "Classic adventure",
+    "provider": "ScummVM authorised freeware collection",
+    "license": "Freeware under its own terms; not relicensed by Hero Academy",
+    "url": "https://www.scummvm.org/games/",
+    "platform": "Requires ScummVM",
+    "checked": "2026-12-06",
+    "distribution": "external-only"
+  }
+]
